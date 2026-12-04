@@ -4,29 +4,33 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, ...$roles)
-    {
-        // 🔒 Khusus ADMIN & PETUGAS (auth)
-        if (!Auth::check()) {
+    /**
+     * Middleware untuk membatasi akses berdasarkan role.
+     *
+     * Contoh:
+     * ->middleware('role:admin')
+     * ->middleware('role:petugas')
+     * ->middleware('role:admin,petugas')
+     */
+    public function handle(
+        Request $request,
+        Closure $next,
+        ...$roles
+    ): Response {
+        $user = auth('user')->user();
+
+        // Belum login
+        if (!$user) {
             return redirect()->route('login.user');
         }
 
-        $user = Auth::user();
-
-        if (!$user || !isset($user->role)) {
-            abort(403);
-        }
-
-        // Normalisasi role
-        $userRole = strtolower(trim($user->role));
-        $roles = array_map(fn ($r) => strtolower(trim($r)), $roles);
-
-        if (!in_array($userRole, $roles)) {
-            abort(403, 'Anda tidak punya akses');
+        // Role tidak sesuai
+        if (!in_array($user->role, $roles, true)) {
+            abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
         }
 
         return $next($request);

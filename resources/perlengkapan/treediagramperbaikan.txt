@@ -1,212 +1,303 @@
-tolong kamu pelajari trediagram apksewaalat ini, kemudian bantu saya membuat apk tersebut menggunakan laravel 13
-pada apk ini ada 2 auth dan 3 role yaitu role user, admin dan petugas ,dari tabel Penyewa
-ada tiga zona yaitu zona tamu , zona user, dan zona anggota
-bagaimana menurut kamu ??
 
-
-
-sewaalatnaylaaprilia/
+KUA Konsultasi/
 │
 ├── app/
+│   │
 │   ├── Http/
+│   │   │
 │   │   ├── Controllers/
+│   │   │   │
 │   │   │   ├── Auth/
-│   │   │   │   ├── UserAuthController.php
-│   │   │   │   └── PenyewaAuthController.php
+│   │   │   │   ├── ControllerAuthUser.php
+│   │   │   │   └── ControllerAuthMasyarakat.php
 │   │   │   │
 │   │   │   ├── Dashboard/
-│   │   │   │   ├── DashboardController.php
-│   │   │   │   └── PenyewaDashboardController.php
+│   │   │   │   ├── ControllerDashboardAdmin.php
+│   │   │   │   ├── ControllerDashboardPetugas.php
+│   │   │   │   └── ControllerDashboardMasyarakat.php
 │   │   │   │
 │   │   │   ├── Master/
-│   │   │   │   ├── UserController.php
-│   │   │   │   ├── PenyewaController.php
-│   │   │   │   ├── KategoriController.php
-│   │   │   │   ├── MerkController.php
-│   │   │   │   ├── KondisiController.php
-│   │   │   │   └── AlatController.php
+│   │   │   │   ├── ControllerUser.php
+│   │   │   │   ├── ControllerMasyarakat.php
+│   │   │   │   ├── ControllerInformasi.php
+│   │   │   │   ├── ControllerKategoriInformasi.php
+│   │   │   │   ├── ControllerKomentarInformasi.php
+│   │   │   │   ├── ControllerFAQ.php
+│   │   │   │   ├── ControllerKnowledgeBase.php
+│   │   │   │   └── ControllerPengaturan.php
 │   │   │   │
-│   │   │   ├── Transaksi/
-│   │   │   │   ├── PemesananController.php
-│   │   │   │   ├── PembayaranController.php
-│   │   │   │   ├── DendaController.php
-│   │   │   │   ├── ArtikelController.php
-│   │   │   │   └── KomentarController.php
+│   │   │   ├── Konsultasi/
+│   │   │   │   ├── ControllerKonsultasi.php
+│   │   │   │   └── ControllerPesanKonsultasi.php
+│   │   │   │
+│   │   │   ├── JanjiTemu/
+│   │   │   │   ├── ControllerJanjiTemu.php
+│   │   │   │   └── ControllerJadwalPetugas.php
+│   │   │   │
+│   │   │   ├── Identitas/
+│   │   │   │   └── ControllerVerifikasiIdentitas.php
+│   │   │   │
+│   │   │   ├── Notifikasi/
+│   │   │   │   └── ControllerNotifikasi.php
+│   │   │   │
+│   │   │   ├── Testimoni/
+│   │   │   │   └── ControllerTestimoni.php
+│   │   │   │
+│   │   │   ├── Chatbot/
+│   │   │   │   └── ControllerChatbot.php
 │   │   │   │
 │   │   │   ├── Laporan/
-│   │   │   │   ├── LaporanController.php
-│   │   │   │   ├── LaporanBulananController.php
-│   │   │   │   ├── LaporanTahunanController.php
-│   │   │   │   └── LaporanArusKasController.php
+│   │   │   │   ├── ControllerLaporanKonsultasi.php
+│   │   │   │   ├── ControllerLaporanJanjiTemu.php
+│   │   │   │   ├── ControllerLaporanMasyarakat.php
+│   │   │   │   └── ControllerLaporanIdentitas.php
 │   │   │   │
-│   │   │   ├── Penyewa/
-│   │   │   │   ├── DashboardController.php
-│   │   │   │   └── PemesananController.php
+│   │   │   ├── ZonaMasyarakat/
+│   │   │   │   └── ControllerZonaMasyarakat.php
 │   │   │   │
 │   │   │   └── Landing/
-│   │   │       └── LandingController.php
+│   │   │       └── ControllerLanding.php
 │   │   │
 │   │   └── Middleware/
-│   │       ├── RoleMiddleware.php
-│   │       └── PenyewaMiddleware.php
+│   │       ├── MiddlewareMasyarakat.php
+│   │       └── RoleMiddleware.php
+│   │
 │   │
 │   ├── Models/
 │   │   ├── User.php
-│   │   ├── Penyewa.php
-│   │   ├── Kategori.php
-│   │   ├── Merk.php
-│   │   ├── Kondisi.php
-│   │   ├── Alat.php
-│   │   ├── Pemesanan.php
-│   │   ├── Pembayaran.php
-│   │   ├── Denda.php
-│   │   ├── Artikel.php
-│   │   └── Komentar.php
+│   │   ├── Masyarakat.php
+│   │   ├── Konsultasi.php
+│   │   ├── PesanKonsultasi.php
+│   │   ├── JanjiTemu.php
+│   │   ├── JadwalPetugas.php
+│   │   ├── VerifikasiIdentitas.php
+│   │   ├── Informasi.php
+│   │   ├── KategoriInformasi.php
+│   │   ├── KomentarInformasi.php
+│   │   ├── FAQ.php
+│   │   ├── KnowledgeBase.php
+│   │   ├── Testimoni.php
+│   │   ├── Notifikasi.php
+│   │   ├── LoginHistory.php
+│   │   ├── LampiranKonsultasi.php
+│   │   └── Pengaturan.php
 │   │
-│   └── Services/   ← (opsional tapi sangat disarankan)
-│       ├── PemesananService.php
-│       └── PembayaranService.php
+│   │
+│   └── Services/
+│       ├── OCRService.php
+│       ├── ChatbotService.php
+│       ├── NotificationService.php
+│       └── HitungJadwalService.php
+│
 │
 ├── database/
-│   ├── migrations/
-│   │   └── migrasisewaalatrizka.php
 │   │
-│   └── seeders/
-│       └── seedersewaalatahmadil.php => (seeder semua tabel kecuali pemesanan, pembayaran)
+│   ├── migrations/
+│   │   └── 2026_11_17_000000_create_kua_konsultasi_tables.php
+│   │
+│   ├── seeders/
+│   │   ├── SeederKuaKonsultasi.php
+│   │   └── DatabaseSeeder.php
+│   │
+│   └── factories/
+│
+│
+├── public/
+│   │
+│   ├── dist/
+│   ├── plugins/
+│   │
+│   ├── images/
+│   │   └── logo-kua.png
+│   │
+│   ├── fotoupload/
+│   │   ├── user/
+│   │   ├── masyarakat/
+│   │   ├── identitas/
+│   │   ├── informasi/
+│   │   └── konsultasi/
+│   │
+│   └── storage/
+│
 │
 ├── resources/
-│   ├── views/
 │   │
-│   │   ├── layouts/   
-│   │   │   ├── apptamu.blade.php
-│   │   │   ├── appuser.blade.php
-│   │   │   ├── apppenyewa.blade.php
-│   │   │   ├── tamu/
-│   │   │   │   ├── navbar.blade.php
-│   │   │   │   ├── sidebar.blade.php
-│   │   │   │   └── footer.blade.php
-│   │   │   ├── user/
-│   │   │   │   ├── navbar.blade.php
-│   │   │   │   ├── sidebaradmin.blade.php
-│   │   │   │   ├── sidebarpetugas.blade.php
-│   │   │   │   └── footer.blade.php
-│   │   │   └── Penyewa/
-│   │   │   │   ├── navbar.blade.php
-│   │   │   │   ├── sidebar.blade.php
-│   │   │   │   └── footer.blade.php
-│   │   │
-│   │   ├── user/   ← (ADMIN & PETUGAS)
-│   │   │   ├── dashboard/
-│   │   │   │   ├── dashboardadmin.blade.php
-│   │   │   │   └── dashboardpetugas.blade.php
-│   │   │   ├── user/
-│   │   │   │   ├── index.blade.php
-│   │   │   │   ├── create.blade.php
-│   │   │   │   ├── edit.blade.php
-│   │   │   │   └── show.blade.php
-│   │   │   ├── merk/
-│   │   │   │   ├── index.blade.php
-│   │   │   │   ├── create.blade.php
-│   │   │   │   ├── edit.blade.php
-│   │   │   │   └── show.blade.php
-│   │   │   ├── kondisi/
-│   │   │   │   ├── index.blade.php
-│   │   │   │   ├── create.blade.php
-│   │   │   │   ├── edit.blade.php
-│   │   │   │   └── show.blade.php
-│   │   │   ├── kategori/
-│   │   │   │   ├── index.blade.php
-│   │   │   │   ├── create.blade.php
-│   │   │   │   ├── edit.blade.php
-│   │   │   │   └── show.blade.php
-│   │   │   ├── Penyewa/
-│   │   │   │   ├── index.blade.php
-│   │   │   │   ├── create.blade.php
-│   │   │   │   ├── edit.blade.php
-│   │   │   │   └── show.blade.php
-│   │   │   ├── alat/
-│   │   │   │   ├── index.blade.php
-│   │   │   │   ├── create.blade.php
-│   │   │   │   ├── edit.blade.php
-│   │   │   │   └── show.blade.php        
-│   │   │   ├── denda/
-│   │   │   │   ├── index.blade.php
-│   │   │   │   ├── create.blade.php
-│   │   │   │   ├── edit.blade.php
-│   │   │   │   └── show.blade.php        
-│   │   │   ├── pemesanan/
-│   │   │   │   ├── index.blade.php
-│   │   │   │   ├── create.blade.php
-│   │   │   │   ├── edit.blade.php
-│   │   │   │   └── show.blade.php        
-│   │   │   ├── pembayaran/
-│   │   │   │   ├── index.blade.php
-│   │   │   │   ├── create.blade.php
-│   │   │   │   ├── edit.blade.php
-│   │   │   │   ├── show.blade.php
-│   │   │   │   └── kwitansi.blade.php    
-│   │   │   ├── artikel/
-│   │   │   │   ├── index.blade.php
-│   │   │   │   ├── create.blade.php
-│   │   │   │   ├── edit.blade.php
-│   │   │   │   └── show.blade.php
-│   │   │   ├── komentar/
-│   │   │   │   ├── index.blade.php
-│   │   │   │   ├── create.blade.php
-│   │   │   │   ├── edit.blade.php
-│   │   │   │   └── show.blade.php
-│   │   │   └── laporan/
-│   │   │       ├── laporantabulanan.blade.php
-│   │   │       ├── laporantahunan.blade.php
-│   │   │       ├── laporanaruskas.blade.php
-│   │   │       ├── cetaklaporanbulanan.blade.php
-│   │   │       ├── cetaklaporantahunan.blade.php
-│   │   │       ├── cetaklaporanaruskas.blade.php
-│   │   │       └── cetaklaporan.blade.php
-│   │   │
-│   │   ├── zonaPenyewa/   ← (LOGIN Penyewa)
-│   │   │   ├── dashboard/
-│   │   │   │   └── Penyewa.blade.php  (halaman yang berisi rangkuman data 5 pembayaran terakhir, 5 setoran terakhir, dan tunggakan pembayaran dan setoran)
-│   │   │   └── pemesanan/
-│   │   │       ├── index.blade.php  (halaman yang berisi seluruh data atau daftar pemesanan alat yang pernah dilakukan oleh seorang user dari sisi user)
-│   │   │       ├── create.blade.php   (halaman yang berisi form tambah pemesanan alat disisi user)
-│   │   │       ├── edit.blade.php   (halaman yang berisi form edit pemesanan alat disisi user)
-│   │   │       └── show.blade.php   (halaman yang berisi tampilan detail pemesanan alat disisi user yang munccul ketika diklik dari sebuah data di index)
-│   │   │
-│   │   ├── landing/   ← (PUBLIC)
-│   │   │   ├── home.blade.php (halaman defafult paling depan)
-│   │   │   ├── detailartikel.blade.php (tampil ketika diklik 'baca selengkapnya' di halaman home dan berisi isi dari seluruh konten dan menampilkan gambar termasuk seluruh atribut yang ada di fitur artikel)
-│   │   │   ├── daftarkategori.blade.php (halaman yang ada di navbar menu 'daftar kategori' yang berisi daftar seluruh kategori yang bisa menampilkan konten sesuai kategori yang diklik)
-│   │   │   ├── kategori.blade.php (halaman yang muncul ketika klik sebuah kategori untuk menampilkan seluruh konten yang ada di kategori tersebut)
-│   │   │   ├── tag.blade.php (halaman yang muncul ketika klik sebuah deskripsi dan menampilkan seluruh konten yang ada di tag tersebut)
-│   │   │   ├── tentang.blade.php (halaman yang muncul ketika klik navbar menu 'tentang')
-│   │   │   ├── kontak.blade.php (halaman yang muncul ketika klik navbar menu 'kontak')
-│   │   │   └── daftarisi.blade.php (halaman yang muncul ketika klik navbar menu 'daftarisi')
-│   │   │
-│   │   ├── auth/
-│   │   │   ├── loginuser.blade.php
-│   │   │   ├── loginpenyewa.blade.php
-│   │   │   └── registerpenyewa.blade.php
-│   │   │
-│   │   └── errors/
-│   │       ├── 403.blade.php
-│   │       ├── 404.blade.php
-│   │       └── 500.blade.php
+│   └── views/
+│       │
+│       ├── layouts/
+│       │   ├── apptamu.blade.php
+│       │   ├── appuser.blade.php
+│       │   └── appmasyarakat.blade.php
+│       │
+│       ├── masyarakat/
+│       │   ├── footer.blade.php
+│       │   ├── navbar.blade.php
+│       │   └── sidebar.blade.php
+│       │
+│       ├── tamu/
+│       │   ├── footer.blade.php
+│       │   ├── navbar.blade.php
+│       │   └── sidebar.blade.php
+│       │
+│       ├── user/
+│       │   ├── navbar.blade.php
+│       │   ├── sidebaradmin.blade.php
+│       │   ├── sidebarpetugas.blade.php
+│       │   ├── footer.blade.php
+│       │   │
+│       │   ├── dashboard/
+│       │   │   ├── dashboardadmin.blade.php
+│       │   │   └── dashboardpetugas.blade.php
+│       │   │
+│       │   ├── user/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   ├── edit.blade.php
+│       │   │   └── show.blade.php
+│       │   │
+│       │   ├── masyarakat/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   ├── edit.blade.php
+│       │   │   └── show.blade.php
+│       │   │
+│       │   ├── informasi/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   ├── edit.blade.php
+│       │   │   └── show.blade.php
+│       │   │
+│       │   ├── kategoriinformasi/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   ├── edit.blade.php
+│       │   │   └── show.blade.php
+│       │   │
+│       │   ├── komentar/
+│       │   │   ├── index.blade.php
+│       │   │   └── show.blade.php
+│       │   │
+│       │   ├── faq/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   ├── edit.blade.php
+│       │   │   └── show.blade.php
+│       │   │
+│       │   ├── knowledgebase/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   ├── edit.blade.php
+│       │   │   └── show.blade.php
+│       │   │
+│       │   ├── konsultasi/
+│       │   │   ├── index.blade.php
+│       │   │   ├── show.blade.php
+│       │   │   └── lampiran.blade.php
+│       │   │
+│       │   ├── janjitemu/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   ├── edit.blade.php
+│       │   │   └── show.blade.php
+│       │   │
+│       │   ├── jadwalpetugas/
+│       │   │   ├── index.blade.php
+│       │   │   ├── create.blade.php
+│       │   │   └── edit.blade.php
+│       │   │
+│       │   ├── identitas/
+│       │   │   ├── index.blade.php
+│       │   │   └── detail.blade.php
+│       │   │
+│       │   ├── notifikasi/
+│       │   │   └── index.blade.php
+│       │   │
+│       │   ├── testimoni/
+│       │   │   └── index.blade.php
+│       │   │
+│       │   ├── pengaturan/
+│       │   │   ├── index.blade.php
+│       │   │   └── edit.blade.php
+│       │   │
+│       │   └── laporan/
+│       │       ├── konsultasi.blade.php
+│       │       ├── janjitemu.blade.php
+│       │       ├── masyarakat.blade.php
+│       │       └── identitas.blade.php
+│       │
+│       │
+│       ├── zonamasyarakat/
+│       │   ├── dashboard/
+│       │   │   └── dashboardmasyarakat.blade.php
+│       │   │
+│       │   ├── konsultasi/
+│       │   │   ├── riwayatkonsultasi.blade.php
+│       │   │   ├── detailkonsultasi.blade.php
+│       │   │   └── pesankonsultasi.blade.php
+│       │   │
+│       │   ├── janjitemu/
+│       │   │   ├── riwayatjanjitemu.blade.php
+│       │   │   └── detailjanjitemu.blade.php
+│       │   │
+│       │   ├── identitas/
+│       │   │   ├── verifikasiidentitas.blade.php
+│       │   │   └── scanidentitas.blade.php
+│       │   │
+│       │   ├── informasi/
+│       │   │   ├── informasikua.blade.php
+│       │   │   ├── detailinformasi.blade.php
+│       │   │   └── komentar.blade.php
+│       │   │
+│       │   ├── notifikasi/
+│       │   │   └── notifikasi.blade.php
+│       │   │
+│       │   ├── testimoni/
+│       │   │   └── buattestimoni.blade.php
+│       │   │
+│       │   └── profil/
+│       │       ├── profilmasyarakat.blade.php
+│       │       └── editprofil.blade.php
+│       │
+│       │
+│       ├── landing/
+│       │   ├── home.blade.php
+│       │   ├── informasi.blade.php
+│       │   ├── detailinformasi.blade.php
+│       │   ├── tentang.blade.php
+│       │   └── kontak.blade.php
+│       │
+│       │
+│       ├── auth/
+│       │   ├── loginuser.blade.php
+│       │   ├── loginmasyarakat.blade.php
+│       │   └── registermasyarakat.blade.php
+│       │
+│       │
+│       ├── chatbot/
+│       │   └── chatbot.blade.php
+│       │
+│       └── errors/
+│           ├── 403.blade.php
+│           ├── 404.blade.php
+│           └── 500.blade.php
+│
 │
 ├── routes/
 │   └── web.php
 │
-├── public/
-│   ├── dist/
-│   ├── plugins/
-│   ├── uploads/
-│   │   ├── user/
-│   │   ├── anggota/
-│   │   ├── alat/
-│   │   ├── pemesanan/
-│   │   └── pembayaran/
-│   │
-│   └── index.php
+├── bootstrap/
+│   └── app.php
 │
+├── config/
+│   └── auth.php
+│
+├── storage/
+│
+├── vendor/
+│
+├── artisan
+├── composer.json
+├── composer.lock
+├── package.json
+├── package-lock.json
 └── .env
-

@@ -1,42 +1,76 @@
 <?php
 
-use App\Models\ModelUser;
-use App\Models\Penyewa;
-
 return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Authentication Defaults
+    |--------------------------------------------------------------------------
+    */
 
     'defaults' => [
         'guard' => 'web',
         'passwords' => 'users',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Authentication Guards
+    |--------------------------------------------------------------------------
+    */
+
     'guards' => [
+
+        // Login Admin dan Petugas
+        'user' => [
+            'driver' => 'session',
+            'provider' => 'users',
+        ],
+
+        // Login Masyarakat
+        'masyarakat' => [
+            'driver' => 'session',
+            'provider' => 'masyarakat',
+        ],
+
+        // Guard bawaan Laravel
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
         ],
 
-        // 🔥 tambahan untuk penyewa
-        'penyewa' => [
-            'driver' => 'session',
-            'provider' => 'penyewa',
-        ],
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | User Providers
+    |--------------------------------------------------------------------------
+    */
 
     'providers' => [
+
+        // Model untuk Admin dan Petugas
         'users' => [
             'driver' => 'eloquent',
-            'model' => ModelUser::class,
+            'model' => App\Models\User::class,
         ],
 
-        // 🔥 provider penyewa
-        'penyewa' => [
+        // Model untuk Masyarakat
+        'masyarakat' => [
             'driver' => 'eloquent',
-            'model' => Penyewa::class,
+            'model' => App\Models\Masyarakat::class,
         ],
+
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Resetting Passwords
+    |--------------------------------------------------------------------------
+    */
+
     'passwords' => [
+
         'users' => [
             'provider' => 'users',
             'table' => 'password_reset_tokens',
@@ -44,14 +78,20 @@ return [
             'throttle' => 60,
         ],
 
-        // optional kalau nanti mau reset password penyewa
-        'penyewa' => [
-            'provider' => 'penyewa',
+        'masyarakat' => [
+            'provider' => 'masyarakat',
             'table' => 'password_reset_tokens',
             'expire' => 60,
             'throttle' => 60,
         ],
+
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Password Confirmation Timeout
+    |--------------------------------------------------------------------------
+    */
 
     'password_timeout' => 10800,
 
